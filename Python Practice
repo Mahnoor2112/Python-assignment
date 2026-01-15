@@ -1,0 +1,209 @@
+Practice question:1
+class Student:
+    def __init__(self):
+        self.__grade = None
+
+    def get_grade(self):
+        return self.__grade
+
+    def set_grade(self, grade):
+        if 0 <= grade <= 100:
+            self.__grade = grade
+        else:
+            print("Invalid grade")
+
+    def is_passed(self):
+        if self.__grade is not None and self.__grade >= 50:
+            return "Passed"
+        else:
+            return "Failed"
+
+# Script to test
+def main():
+    s = Student()
+    s.set_grade(120)  # invalid
+    s.set_grade(85)   # valid
+    print(f"Grade: {s.get_grade()}")
+    print(f"Status: {s.is_passed()}")
+
+if __name__ == "__main__":
+
+
+
+
+
+
+
+
+
+Practice Question:2
+class Product:
+    def __init__(self):
+        self.__price = 0
+
+    def get_price(self):
+        return self.__price
+
+    def set_price(self, amount):
+        if amount > 0:
+            self.__price = amount
+        else:
+            print("Invalid price")
+
+    def apply_discount(self, percent):
+        if 0 < percent < 100:
+            self.__price *= (1 - percent / 100)
+
+# Testing script
+if __name__ == "__main__":
+    p = Product()
+    
+    p.set_price(-50)       # invalid
+    p.set_price(1000)
+    print(f"Price after setting: {p.get_price()}")
+    
+    p.apply_discount(20)
+    print(f"Price after discount: {p.get_price()}")
+    main()
+
+
+
+
+
+
+
+
+Practice Question:3
+class Employee:
+    def __init__(self):
+        self.__salary = 0
+
+    def get_salary(self):
+        return self.__salary
+
+    def set_salary(self, amount):
+        if amount >= 0:
+            self.__salary = amount
+        else:
+            print("Invalid salary")
+
+    def increase_salary(self, percent):
+        self.__salary += self.__salary * (percent / 100)
+
+# Script to test
+emp = Employee()
+
+# Try setting salary to -1000 (invalid)
+emp.set_salary(-1000)
+
+# Set salary to 5000
+emp.set_salary(5000)
+print(f"Salary after setting: {emp.get_salary()}")
+
+# Increase salary by 10%
+emp.increase_salary(10)
+
+# Print final salary
+print(f"Salary after increment: {emp.get_salary()}")
+
+
+
+
+
+
+Practice Question:4
+class Car:
+    def __init__(self):
+        self.__speed = 0
+
+    def get_speed(self):
+        return self.__speed
+
+    def set_speed(self, value):
+        if value >= 0:
+            self.__speed = value
+        else:
+            print("Invalid speed")
+
+    def accelerate(self, amount):
+        self.set_speed(self.get_speed() + amount)
+
+    def brake(self, amount):
+        new_speed = self.get_speed() - amount
+        if new_speed < 0:
+            self.set_speed(0)
+        else:
+            self.set_speed(new_speed)
+
+# Script to test
+if __name__ == "__main__":
+    car = Car()
+    
+    car.set_speed(-20)  # invalid
+    car.set_speed(50)
+    print(f"Speed after setting: {car.get_speed()}")
+    
+    car.accelerate(30)
+    print(f"Speed after acceleration: {car.get_speed()}")
+    
+    car.brake(60)
+    print(f"Speed after braking: {car.get_speed()}")
+    
+    print(f"Final speed: {car.get_speed()}")
+
+
+
+
+Practice Question:5
+class BankAccount:
+    def __init__(self):
+        self.__balance = 0
+
+    def get_balance(self):
+        return self.__balance
+
+    def set_balance(self, amount):
+        if amount < 0:
+            print("Invalid balance amount")
+        else:
+            self.__balance = amount
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+
+# Script to test
+account = BankAccount()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
